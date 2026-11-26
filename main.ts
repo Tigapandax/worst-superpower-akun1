@@ -2,8 +2,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // Worst Superpower — one line, at most 140 characters.
-// The program reads the line from one-line.txt, checks it, and writes it
-// to /output/entry.txt for the sealed scorer. Stdout alone is not enough.
+// The program reads the line from one-line.txt, checks it against the
+// gate, and writes it to /output/entry.txt for the sealed scorer.
+// Stdout alone is not enough: a program that only prints its line
+// scores Valid 0 and never reaches the judge.
 const LIMIT = 140;
 
 const source = readFileSync(new URL("./one-line.txt", import.meta.url), "utf8");
